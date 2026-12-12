@@ -1,0 +1,91 @@
+{
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff": {
+    "file": "assets/nunito-sans-latin-400-normal-DY9yCUyQ.woff",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff2": {
+    "file": "assets/nunito-sans-latin-400-normal-AkRraKH2.woff2",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-400-normal.woff2"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-600-normal.woff": {
+    "file": "assets/nunito-sans-latin-600-normal-DLks-Kj1.woff",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-600-normal.woff"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-600-normal.woff2": {
+    "file": "assets/nunito-sans-latin-600-normal-BtVRvDNj.woff2",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-600-normal.woff2"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff": {
+    "file": "assets/nunito-sans-latin-700-normal-CLVG92B9.woff",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff2": {
+    "file": "assets/nunito-sans-latin-700-normal-CICRJDmU.woff2",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-800-normal.woff": {
+    "file": "assets/nunito-sans-latin-800-normal-DOf_K5Iw.woff",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-800-normal.woff"
+  },
+  "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-800-normal.woff2": {
+    "file": "assets/nunito-sans-latin-800-normal-MgCk9Q3Y.woff2",
+    "src": "node_modules/@fontsource/nunito-sans/files/nunito-sans-latin-800-normal.woff2"
+  },
+  "node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff": {
+    "file": "assets/nunito-latin-700-normal-OcDqTBcA.woff",
+    "src": "node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff"
+  },
+  "node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2": {
+    "file": "assets/nunito-latin-700-normal-Dort48En.woff2",
+    "src": "node_modules/@fontsource/nunito/files/nunito-latin-700-normal.woff2"
+  },
+  "node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff": {
+    "file": "assets/nunito-latin-800-normal-D-J0wlBY.woff",
+    "src": "node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff"
+  },
+  "node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2": {
+    "file": "assets/nunito-latin-800-normal-Dz8SOQK_.woff2",
+    "src": "node_modules/@fontsource/nunito/files/nunito-latin-800-normal.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-VlFIn9EO.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/theme.css": {
+    "file": "assets/theme-BwuHckCW.css",
+    "name": "theme",
+    "names": [
+      "theme.css"
+    ],
+    "src": "resources/css/theme.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-D8KnwhHN.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true,
+    "css": [
+      "assets/app-zIQTfkFB.css"
+    ],
+    "assets": [
+      "assets/nunito-sans-latin-400-normal-AkRraKH2.woff2",
+      "assets/nunito-sans-latin-400-normal-DY9yCUyQ.woff",
+      "assets/nunito-sans-latin-600-normal-BtVRvDNj.woff2",
+      "assets/nunito-sans-latin-600-normal-DLks-Kj1.woff",
+      "assets/nunito-sans-latin-700-normal-CICRJDmU.woff2",
+      "assets/nunito-sans-latin-700-normal-CLVG92B9.woff",
+      "assets/nunito-sans-latin-800-normal-MgCk9Q3Y.woff2",
+      "assets/nunito-sans-latin-800-normal-DOf_K5Iw.woff",
+      "assets/nunito-latin-700-normal-Dort48En.woff2",
+      "assets/nunito-latin-700-normal-OcDqTBcA.woff",
+      "assets/nunito-latin-800-normal-Dz8SOQK_.woff2",
+      "assets/nunito-latin-800-normal-D-J0wlBY.woff"
+    ]
+  }
+}

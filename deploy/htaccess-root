@@ -1,0 +1,22 @@
+# DENTALLY on InfinityFree (or any host whose web root is the project folder).
+# Sends every request into the "public" folder, so .env, vendor, storage and
+# the rest of the Laravel files can never be opened from a browser.
+
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Keep the Authorization header for Laravel.
+    RewriteCond %{HTTP:Authorization} .
+    RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+    # Everything goes through public/ (Laravel's real web root).
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+# Extra safety in case mod_rewrite is ever off.
+<FilesMatch "^\.env|composer\.(json|lock)$|package(-lock)?\.json$|artisan$">
+    Require all denied
+</FilesMatch>

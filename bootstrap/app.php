@@ -14,7 +14,14 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->alias([
             'role' => \App\Http\Middleware\EnsureUserHasRole::class,
+            'active' => \App\Http\Middleware\EnsureAccountIsActive::class,
         ]);
+
+        // Security headers on every page (clickjacking, MIME sniffing, referrer leaks).
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
+        // The portal cookie only stores "admin", "dentist" or "employee".
+        $middleware->encryptCookies(except: ['dentally_portal']);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

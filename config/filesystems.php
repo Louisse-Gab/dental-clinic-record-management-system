@@ -38,6 +38,20 @@ return [
             'report' => false,
         ],
 
+        /*
+         | Uploaded pictures (dentist photos). Saved straight inside public/uploads,
+         | so they work on hosts where "php artisan storage:link" is not possible
+         | (e.g. InfinityFree, which has no terminal and blocks symlinks).
+         */
+        'uploads' => [
+            'driver' => 'local',
+            'root' => public_path('uploads'),
+            'url' => rtrim(env('APP_URL', 'http://localhost'), '/').'/uploads',
+            'visibility' => 'public',
+            'throw' => false,
+            'report' => false,
+        ],
+
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),

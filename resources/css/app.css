@@ -1,9 +1,58 @@
-@import 'tailwindcss';
+/* Tailwind. Theme colors (CSS variables) live in theme.css, which the layouts load first. */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
+/*
+ | Responsive data tables (<x-data-table>).
+ | When a table does not fit its box (phones, tablets, or a narrow window) the
+ | component adds .dt-stacked and the table becomes a list of cards: one card
+ | per row, each value on its own line with its column title on the left.
+ */
+@layer components {
+    .dt-responsive.dt-stacked thead {
+        @apply sr-only;
+    }
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+    .dt-responsive.dt-stacked,
+    .dt-responsive.dt-stacked tbody,
+    .dt-responsive.dt-stacked tr {
+        @apply block w-full;
+    }
+
+    .dt-responsive.dt-stacked tbody tr {
+        @apply px-4 py-3;
+    }
+
+    .dt-responsive.dt-stacked tbody td {
+        @apply flex !max-w-none items-center justify-between gap-4 !whitespace-normal !px-0 !py-1.5 text-right;
+    }
+
+    .dt-responsive.dt-stacked tbody td::before {
+        content: attr(data-label);
+        @apply shrink-0 text-left text-xs font-extrabold uppercase tracking-wide text-slate-500;
+    }
+
+    /* Cells without a title (e.g. action buttons) and full-width cells (empty states) */
+    .dt-responsive.dt-stacked tbody td:not([data-label]) {
+        @apply justify-end;
+    }
+
+    .dt-responsive.dt-stacked tbody td:not([data-label])::before,
+    .dt-responsive.dt-stacked tbody td[colspan]::before {
+        content: none;
+    }
+
+    .dt-responsive.dt-stacked tbody td[colspan] {
+        @apply block text-center;
+    }
+
+    .dt-responsive.dt-stacked tbody td > .dt-value {
+        @apply min-w-0 flex-1;
+    }
+
+    /* Stacked cards on small sizes: the action buttons may wrap */
+    .dt-responsive.dt-stacked tbody td > .dt-value > * {
+        @apply justify-end;
+    }
 }

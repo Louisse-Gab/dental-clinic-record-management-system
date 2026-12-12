@@ -1,58 +1,93 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# DENTALLY: Dental Clinic Record Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A Laravel 13 web application for a dental clinic. It keeps patient records, dentists,
+appointments and treatment records, with role-based portals for the **Admin**, **Dentist**
+and **Employee**, and an activity log of every action.
 
-## About Laravel
+## Tech stack
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- Laravel 13 (PHP 8.4), MVC with Eloquent ORM and migrations
+- Laravel Jetstream + Fortify (Livewire stack) for login, sign-up, profile and two-factor authentication
+- Blade templates + Tailwind CSS 3 (responsive: mobile, tablet, desktop). See `DESIGN-SYSTEM.md`
+- MySQL / MariaDB
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Roles
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Role | Portal | Can do |
+|---|---|---|
+| Admin | `/admin/login` | Add, edit, view and delete everything: patients, appointments, treatment records, dentists, users (approve or reject sign-ups) and view the logs |
+| Dentist | `/dentist/login` | Add, edit and view patients and appointments, and **complete their own visits** (Complete Visit / Reopen Visit); add, edit and view **their own** treatment records (no access to Users, Dentists, Logs) |
+| Employee | `/employee/login` | Add and view patients, add appointments (and see the schedule) |
 
-## Learning Laravel
+Dentists and employees can sign up from their portal; the admin approves the account before the first login.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Demo accounts (created by the seeder)
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+| Role | Username | Password |
+|---|---|---|
+| Admin (test account) | `admin` | `Admin@12345` |
+| Employee (test account) | `employee` | `Employee@12345` |
+| Dentist: Dr. Louisse Lizen | `louisse@dentist` | `Dentist@12345` |
+| Dentist: Dr. Lewis Gecarane | `lewis@dentist` | `Dentist@12345` |
+| Dentist: Dr. Jester Trinidad | `jester@dentist` | `Dentist@12345` |
+| Dentist: Dr. Vincent Juvida | `vincent@dentist` | `Dentist@12345` |
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+You can also log in with the email: `admin@dentally.test`, `employee@dentally.test`, `louisse@dentally.test`, and so on. New dentist sign-ups get a username in the same `name@dentist` format.
 
-## Agentic Development
+## Folder structure (Laravel MVC)
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
-```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+```
+app/
+  Http/Controllers/     PatientController, DentistController, AppointmentController,
+                        TreatmentRecordController, UserController, LogController,
+                        DashboardController, Auth/PortalController
+  Http/Middleware/      EnsureUserHasRole (role:admin,...), EnsureAccountIsActive, SecurityHeaders
+  Support/BackLink.php  "Back to ..." buttons return to the page the user came from
+  Models/               Patient, Dentist, Appointment, TreatmentRecord, User, ActivityLog (logs table)
+  Actions/Fortify/      sign-up, profile and password rules
+config/clinic.php       portals, menu modules and what each role can do
+database/migrations/    every table (users, logs, patients, dentists, appointments, treatment_records, ...)
+database/seeders/       demo accounts and sample records
+resources/views/        Blade views per module + shared components, error pages
+routes/web.php          all routes, grouped by role
+deploy/                 files used to publish the site on InfinityFree
+public/uploads/dentists dentist photos (uploaded by the admin in Dentists)
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## Run it locally (XAMPP)
 
-## Contributing
+1. Start Apache and MySQL in XAMPP. In phpMyAdmin create a database named `dentally`.
+2. In the project folder:
+   ```
+   composer install
+   npm install
+   copy .env.example .env
+   php artisan key:generate
+   php artisan migrate:fresh --seed
+   npm run build
+   php artisan serve
+   ```
+3. Open http://localhost:8000.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Deploying to InfinityFree
 
-## Code of Conduct
+InfinityFree has no terminal, Composer or Node, so everything is prepared on your computer first.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+1. **Build the assets**: `npm run build` (creates `public/build`; never upload while `npm run dev` is running).
+2. **Prepare the database**: run `php artisan migrate:fresh --seed` locally, then in XAMPP phpMyAdmin
+   select the `dentally` database → **Export** → Quick → SQL. This gives you `dentally.sql`
+   (it contains only the tables, which is what InfinityFree's phpMyAdmin expects).
+3. **Make the upload folder**: `php deploy/build-package.php`
+   This creates `..\dentally-infinityfree` with production-only packages, a root `.htaccess`
+   that serves the `public` folder, and a `.env` with a fresh app key.
+4. **Create the database online**: InfinityFree control panel → MySQL Databases → create one.
+   Open its phpMyAdmin → **Import** → choose `dentally.sql`.
+5. **Fill in `.env`** inside `dentally-infinityfree`: replace the 5 `CHANGE-ME` values:
+   `APP_URL` (your https site address) and `DB_HOST`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`
+   from the MySQL Databases page. Keep the quotes around the password; don't leave any `CHANGE-ME`.
+6. **Upload**: with FileZilla (FTP details are in the control panel) upload *everything inside*
+   `dentally-infinityfree` (including `.htaccess` and `.env`) into the `htdocs` folder.
+   Delete InfinityFree's default `index2.html` from `htdocs` if it is there.
+7. **Turn on HTTPS**: control panel → Free SSL Certificates, then open your site with `https://`.
 
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+If you see a 500 error, temporarily set `APP_DEBUG=true` in `.env` to read the message, then set it back to `false`.
